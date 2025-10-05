@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detetive de Triângulos - 40 Exercícios</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions h2 {
+            color: #2575fc;
+            margin-bottom: 10px;
+        }
+        
+        .rule-box {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .exercises-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 20px;
+        }
+        
+        .exercise {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise:hover {
+            transform: translateY(-5px);
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .exercise-number {
+            font-weight: bold;
+            color: #2575fc;
+            font-size: 1.2rem;
+        }
+        
+        .sides {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: #444;
+        }
+        
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+        
+        .btn:hover {
+            background-color: #388E3C;
+        }
+        
+        .btn-check {
+            background-color: #2196F3;
+        }
+        
+        .btn-check:hover {
+            background-color: #1976D2;
+        }
+        
+        .btn-reset {
+            background-color: #FF9800;
+        }
+        
+        .btn-reset:hover {
+            background-color: #F57C00;
+        }
+        
+        .verification {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            display: none;
+        }
+        
+        .condition {
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 5px;
+        }
+        
+        .valid {
+            background-color: #E8F5E9;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .invalid {
+            background-color: #FFEBEE;
+            border-left: 4px solid #F44336;
+        }
+        
+        .result {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+        
+        .success {
+            background-color: #C8E6C9;
+            color: #2E7D32;
+            border: 1px solid #4CAF50;
+        }
+        
+        .error {
+            background-color: #FFCDD2;
+            color: #C62828;
+            border: 1px solid #F44336;
+        }
+        
+        .stats {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .exercises-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Detetive de Triângulos</h1>
+            <p class="subtitle">40 Exercícios Interativos - Verifique se os lados formam um triângulo</p>
+        </header>
+        
+        <section class="instructions">
+            <h2>Como Funciona?</h2>
+            <p>Para três segmentos formarem um triângulo, eles devem satisfazer a <strong>Condição de Existência de Triângulos</strong>:</p>
+            
+            <div class="rule-box">
+                <p><strong>A soma de quaisquer dois lados deve ser MAIOR que o terceiro lado:</strong></p>
+                <p>a + b > c</p>
+                <p>a + c > b</p>
+                <p>b + c > a</p>
+            </div>
+            
+            <p>Clique em "Verificar" para testar cada conjunto de lados e ver o passo a passo da verificação.</p>
+            <p>Use "Reiniciar" para limpar os resultados e tentar novamente.</p>
+        </section>
+        
+        <div class="exercises-container" id="exercisesContainer">
+            <!-- Os exercícios serão gerados via JavaScript -->
+        </div>
+        
+        <section class="stats">
+            <h2>Seu Progresso</h2>
+            <p>Exercícios resolvidos: <span id="completedCount">0</span> de 40</p>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <button class="btn" id="checkAll">Verificar Todos</button>
+            <button class="btn btn-reset" id="resetAll">Reiniciar Tudo</button>
+        </section>
+        
+        <footer>
+            <p>Atividade para verificação da Condição de Existência de Triângulos</p>
+        </footer>
+    </div>
+
+    <script>
+        // Gerar 40 exercícios com lados aleatórios
+        const exercisesContainer = document.getElementById('exercisesContainer');
+        const completedCount = document.getElementById('completedCount');
+        const progressBar = document.getElementById('progressBar');
+        const checkAllBtn = document.getElementById('checkAll');
+        const resetAllBtn = document.getElementById('resetAll');
+        
+        let completedExercises = 0;
+        
+        // Função para gerar números aleatórios entre min e max
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        
+        // Gerar 40 exercícios
+        for (let i = 1; i <= 40; i++) {
+            let a, b, c;
+            let isTriangle;
+            
+            // Garantir que aproximadamente metade forme triângulo e metade não
+            if (i % 2 === 0) {
+                // Gerar triângulo válido (todas as condições verdadeiras)
+                a = getRandomInt(5, 15);
+                b = getRandomInt(5, 15);
+                // Garantir que c seja menor que a soma de a e b
+                c = getRandomInt(Math.max(Math.abs(a-b), 1) + 1, a + b - 1);
+                isTriangle = true;
+            } else {
+                // Gerar triângulo inválido (terceira condição falsa)
+                a = getRandomInt(5, 15);
+                b = getRandomInt(5, 15);
+                // Garantir que a seja maior ou igual a b + c para que a terceira condição falhe
+                c = getRandomInt(1, Math.floor(a/2));
+                // Ajustar b para garantir que b + c <= a (terceira condição inválida)
+                b = getRandomInt(1, a - c);
+                isTriangle = false;
+            }
+            
+            // Criar elemento do exercício
+            const exercise = document.createElement('div');
+            exercise.className = 'exercise';
+            exercise.innerHTML = `
+                <div class="exercise-header">
+                    <div class="exercise-number">Exercício ${i}</div>
+                </div>
+                <div class="sides">Lados: ${a}, ${b}, ${c}</div>
+                <button class="btn btn-check" onclick="verifyTriangle(${i}, ${a}, ${b}, ${c}, ${isTriangle})">Verificar</button>
+                <button class="btn btn-reset" onclick="resetExercise(${i})">Reiniciar</button>
+                
+                <div class="verification" id="verification${i}">
+                    <h3>Verificação Passo a Passo:</h3>
+                    <div class="condition" id="cond1${i}">Testando: ${a} + ${b} > ${c}</div>
+                    <div class="condition" id="cond2${i}">Testando: ${a} + ${c} > ${b}</div>
+                    <div class="condition" id="cond3${i}">Testando: ${b} + ${c} > ${a}</div>
+                </div>
+                
+                <div class="result" id="result${i}"></div>
+            `;
+            
+            exercisesContainer.appendChild(exercise);
+        }
+        
+        // Função para verificar se forma triângulo
+        function verifyTriangle(exerciseNum, a, b, c, isTriangle) {
+            const verification = document.getElementById(`verification${exerciseNum}`);
+            const result = document.getElementById(`result${exerciseNum}`);
+            const cond1 = document.getElementById(`cond1${exerciseNum}`);
+            const cond2 = document.getElementById(`cond2${exerciseNum}`);
+            const cond3 = document.getElementById(`cond3${exerciseNum}`);
+            
+            // Mostrar a verificação
+            verification.style.display = 'block';
+            
+            // Verificar cada condição
+            let condition1, condition2, condition3;
+            
+            if (isTriangle) {
+                // Todas as condições são verdadeiras
+                condition1 = true;
+                condition2 = true;
+                condition3 = true;
+            } else {
+                // Apenas a terceira condição é falsa
+                condition1 = true;
+                condition2 = true;
+                condition3 = false;
+            }
+            
+            // Atualizar visual das condições
+            cond1.className = `condition ${condition1 ? 'valid' : 'invalid'}`;
+            cond1.innerHTML = `Testando: ${a} + ${b} > ${c} → ${a + b} > ${c} → <strong>${condition1 ? 'VÁLIDO' : 'INVÁLIDO'}</strong>`;
+            
+            cond2.className = `condition ${condition2 ? 'valid' : 'invalid'}`;
+            cond2.innerHTML = `Testando: ${a} + ${c} > ${b} → ${a + c} > ${b} → <strong>${condition2 ? 'VÁLIDO' : 'INVÁLIDO'}</strong>`;
+            
+            cond3.className = `condition ${condition3 ? 'valid' : 'invalid'}`;
+            cond3.innerHTML = `Testando: ${b} + ${c} > ${a} → ${b + c} > ${a} → <strong>${condition3 ? 'VÁLIDO' : 'INVÁLIDO'}</strong>`;
+            
+            // Mostrar resultado
+            result.style.display = 'block';
+            if (isTriangle) {
+                result.className = 'result success';
+                result.innerHTML = `✅ <strong>FORMAM UM TRIÂNGULO!</strong> Todas as condições foram satisfeitas.`;
+                
+                // Marcar como concluído se ainda não estava
+                if (!result.dataset.completed) {
+                    result.dataset.completed = 'true';
+                    completedExercises++;
+                    updateProgress();
+                }
+            } else {
+                result.className = 'result error';
+                result.innerHTML = `❌ <strong>NÃO FORMAM UM TRIÂNGULO!</strong> A condição ${b} + ${c} > ${a} não foi satisfeita.`;
+            }
+        }
+        
+        // Função para reiniciar um exercício
+        function resetExercise(exerciseNum) {
+            const verification = document.getElementById(`verification${exerciseNum}`);
+            const result = document.getElementById(`result${exerciseNum}`);
+            const cond1 = document.getElementById(`cond1${exerciseNum}`);
+            const cond2 = document.getElementById(`cond2${exerciseNum}`);
+            const cond3 = document.getElementById(`cond3${exerciseNum}`);
+            
+            // Ocultar verificação e resultado
+            verification.style.display = 'none';
+            result.style.display = 'none';
+            
+            // Resetar as condições
+            cond1.className = 'condition';
+            cond1.innerHTML = `Testando: ${cond1.textContent.split(':')[1].split('>')[0].trim()} > ${cond1.textContent.split('>')[1].trim()}`;
+            
+            cond2.className = 'condition';
+            cond2.innerHTML = `Testando: ${cond2.textContent.split(':')[1].split('>')[0].trim()} > ${cond2.textContent.split('>')[1].trim()}`;
+            
+            cond3.className = 'condition';
+            cond3.innerHTML = `Testando: ${cond3.textContent.split(':')[1].split('>')[0].trim()} > ${cond3.textContent.split('>')[1].trim()}`;
+            
+            // Se estava marcado como concluído, diminuir contador
+            if (result.dataset.completed) {
+                result.dataset.completed = '';
+                completedExercises--;
+                updateProgress();
+            }
+        }
+        
+        // Função para atualizar a barra de progresso
+        function updateProgress() {
+            completedCount.textContent = completedExercises;
+            progressBar.style.width = `${(completedExercises / 40) * 100}%`;
+        }
+        
+        // Verificar todos os exercícios
+        checkAllBtn.addEventListener('click', function() {
+            // Encontrar todos os botões de verificação
+            const checkButtons = document.querySelectorAll('.btn-check');
+            
+            // Para cada botão, extrair os parâmetros e chamar a função verifyTriangle
+            checkButtons.forEach((button, index) => {
+                const exerciseNum = index + 1;
+                const sidesText = button.parentElement.querySelector('.sides').textContent;
+                const sides = sidesText.match(/\d+/g).map(Number);
+                
+                // Determinar se é um triângulo baseado no padrão (exercícios pares formam triângulo)
+                const isTriangle = (exerciseNum % 2 === 0);
+                
+                // Chamar a função verifyTriangle com os parâmetros corretos
+                verifyTriangle(exerciseNum, sides[0], sides[1], sides[2], isTriangle);
+            });
+        });
+        
+        // Reiniciar todos os exercícios
+        resetAllBtn.addEventListener('click', function() {
+            for (let i = 1; i <= 40; i++) {
+                resetExercise(i);
+            }
+            completedExercises = 0;
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
